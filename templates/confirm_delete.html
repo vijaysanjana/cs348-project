@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Delete Student</h2>
+<p>Are you sure you want to delete “{{ student.name }}” (ID {{ student.id }})?</p>
+<form method="post">
+  <button type="submit">Yes, delete</button>
+  <a href="{{ url_for('report') }}">Cancel</a>
+</form>
+{% endblock %}

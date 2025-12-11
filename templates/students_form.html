@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "Edit" if student else "New" }} Student (Requirement 1)</h2>
+<form method="post">
+  <label>Name <input name="name" required value="{{ student.name if student else '' }}"></label>
+  <label>Age <input name="age" type="number" min="0" required value="{{ student.age if student else '' }}"></label>
+  <label>GPA <input name="gpa" type="number" step="0.01" min="0" max="4" required value="{{ student.gpa if student else '' }}"></label>
+  <label>Major
+    <select name="major_id">
+      <option value="">—</option>
+      {% for m in majors %}
+        <option value="{{ m.id }}" {% if student and student.major_id == m.id %}selected{% endif %}>{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

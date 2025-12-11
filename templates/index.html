@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Filter Students (Requirement 2)</h2>
+<form method="get" action="{{ url_for('report') }}">
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.5rem;align-items:end;">
+    <label>Age min<input type="number" name="age_min" value="{{ age_min }}"></label>
+    <label>Age max<input type="number" name="age_max" value="{{ age_max }}"></label>
+    <label>GPA min<input type="number" step="0.01" name="gpa_min" value="{{ gpa_min }}"></label>
+    <label>GPA max<input type="number" step="0.01" name="gpa_max" value="{{ gpa_max }}"></label>
+    <label>Major
+      <select name="major_id">
+        <option value="">All</option>
+        {% for m in majors %}
+          <option value="{{ m.id }}" {% if sel_major_id|string == m.id|string %}selected{% endif %}>{{ m.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit">Apply Filters</button>
+</form>
+
+<h2>Report</h2>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>GPA</th><th>Major</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.age }}</td>
+        <td>{{ "%.2f"|format(s.gpa) }}</td>
+        <td>{{ s.major or "—" }}</td>
+        <td>
+          <a href="{{ url_for('students_edit', student_id=s.id) }}">Edit</a>
+          <a href="{{ url_for('students_delete_confirm', student_id=s.id) }}">Delete</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No rows match your filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
